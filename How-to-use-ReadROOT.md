@@ -14,5 +14,8 @@ Once the GUI is launched, a window should pop up showing you the GUI.
 The first thing that might be very noticeable is that the GUI is in dark mode. The GUI uses a library that checks if your system default is dark or light mode and changes accordingly.
 
 ## Choosing a folder
-The first thing to do before navigating to other tabs is to select the folder containing all the information saved by CoMPASS. Using the folder button,
-C:\Users\chloe\Documents\ReadROOT\Images\OpenFolder.png
+The first thing to do before navigating to other tabs is to select the folder containing all the information saved by CoMPASS. Using the folder button, a navigation tab will open letting you choose which folder you want to use.
+![OpenFolder](https://user-images.githubusercontent.com/92330130/205397208-238c7a4a-a243-49bb-8960-47bdda7c2cf7.png)
+
+
+
