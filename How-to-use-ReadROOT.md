@@ -4,3 +4,5 @@ In order to use the GUI made by ReadROOT, you first import ReadROOT like any oth
 import ReadROOT as r
 r.gui()
 ```
+
+This last line `r.gui()` will create a `GUI()` instance, a class defined in `read_root_gui.py`. Once the `GUI()` is created, it will immediately be shown to the user.
