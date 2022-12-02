@@ -10,3 +10,9 @@ This last line `r.gui()` will create a `GUI()` instance, a class defined in `rea
 # The GUI
 Once the GUI is launched, a window should pop up showing you the GUI.
 ![image](https://user-images.githubusercontent.com/92330130/205396595-dfa5b0d4-e48a-40d2-9b7a-5814f382e973.png)
+
+The first thing that might be very noticeable is that the GUI is in dark mode. The GUI uses a library that checks if your system default is dark or light mode and changes accordingly.
+
+## Choosing a folder
+The first thing to do before navigating to other tabs is to select the folder containing all the information saved by CoMPASS. Using the folder button,
+C:\Users\chloe\Documents\ReadROOT\Images\OpenFolder.png
