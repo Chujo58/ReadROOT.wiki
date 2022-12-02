@@ -15,7 +15,8 @@ The first thing that might be very noticeable is that the GUI is in dark mode. T
 
 ## Choosing a folder
 The first thing to do before navigating to other tabs is to select the folder containing all the information saved by CoMPASS. Using the folder button, a navigation tab will open letting you choose which folder you want to use.
-![OpenFolder](https://user-images.githubusercontent.com/92330130/205397208-238c7a4a-a243-49bb-8960-47bdda7c2cf7.png)
+
+![Untitled](https://user-images.githubusercontent.com/92330130/205397387-0a864b87-1bac-4d65-aaa3-78b324b96416.png)
 
 
 
