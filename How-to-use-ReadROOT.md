@@ -18,5 +18,7 @@ The first thing to do before navigating to other tabs is to select the folder co
 
 ![Untitled](https://user-images.githubusercontent.com/92330130/205397387-0a864b87-1bac-4d65-aaa3-78b324b96416.png)
 
+![image](https://user-images.githubusercontent.com/92330130/206288010-af920266-cf70-43e1-824f-c2d5affdbdfa.png)
+
 
 
