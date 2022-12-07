@@ -62,5 +62,10 @@ Pressing this button highlighted in red in the picture above will turn on the re
 
 After having selected a region, you can now go into the Results tab to have a better view of the region you select before. Do know that moving the graph around in this preview area will also update the region in the Data tab.
 
-![image](https://user-images.githubusercontent.com/92330130/206320669-bf573847-d249-4ed5-a811-05da3c983ae7.png)
+![image](https://user-images.githubusercontent.com/92330130/206320789-cc27c746-e686-4983-9d02-191c534841af.png)
 
+![image](https://user-images.githubusercontent.com/92330130/206320819-8f460475-3e81-468f-a6bb-99f9ece30403.png)
+
+The calculator button will make the GUI calculate the best fit for the selected region. This fit will also be restricted to the region shown in the preview window. 
+
+![image](https://user-images.githubusercontent.com/92330130/206320972-04f30f59-732a-47b2-93c3-4391fa6308cb.png)
