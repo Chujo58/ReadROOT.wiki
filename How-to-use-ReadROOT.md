@@ -28,3 +28,7 @@ By changing the channel to CH0, CH1, CH2 or CH3, the settings will be adjusted t
 
 ![image](https://user-images.githubusercontent.com/92330130/206318262-7b4810d9-5305-4b8a-850f-b2f9676098ac.png)
 
+## The plotting side of the GUI
+By pressing the graph tab next to the CoMPASS one, you can access all the plots that can be made with this GUI.
+
+![image](https://user-images.githubusercontent.com/92330130/206318763-36f35932-16e3-4b47-b6a7-bec94ed6f4fb.png)
