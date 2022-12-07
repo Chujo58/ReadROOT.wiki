@@ -40,4 +40,5 @@ By first choosing one of the channels, the different plots can then be made and 
 ![image](https://user-images.githubusercontent.com/92330130/206319169-14aaa694-bed3-4b51-a876-819120fd1af4.png)
 
 ![image](https://user-images.githubusercontent.com/92330130/206319058-dbe11b48-ae7f-4999-acfb-5ac252b65128.png)
+
 The first button above draws the energy histogram of the first selected channel. The button next to it draws the PSD histogram (PSD stands for pulse shape discrimination) of the first selected channel. The other buttons draw the time histogram, the TOF (Time of flight) histogram, the PSD vs Energy histogram and the MCS (Counts per unit of time or rate graph) graph.
