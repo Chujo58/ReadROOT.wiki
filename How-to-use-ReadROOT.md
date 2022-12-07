@@ -45,5 +45,22 @@ The first button above draws the energy histogram of the first selected channel.
 
 When all adjustments have been made and you are ready to plot the selected graph, pressing the highlighted button will show the graph in the plot area. The button to its right allows you to erase every line drawn on the graph area.
 
-![image](https://user-images.githubusercontent.com/92330130/206319867-c6651cca-8c65-4c74-ae27-c643cb6da73b.png)
+![image](https://user-images.githubusercontent.com/92330130/206320173-d9ca073d-7edc-4af3-a4e3-4a1676574bc7.png)
+
+![image](https://user-images.githubusercontent.com/92330130/206320221-c0413604-8719-4c52-a4c1-22001e9591c4.png)
+
+This button will allow you to save a picture of the graph area into the SCREENSHOTS folder created by CoMPASS.
+
+## Selecting a region of interest for a gaussian fit
+![image](https://user-images.githubusercontent.com/92330130/206320353-b5c9a99d-782b-47da-a87e-652c839e9a62.png)
+
+Pressing this button highlighted in red in the picture above will turn on the region of interest. The start and stop will appear as vertical yellow lines that can be dragged around the plot area.
+
+![image](https://user-images.githubusercontent.com/92330130/206320491-dd7fb19f-1c98-4249-975a-811b5bb6b939.png)
+
+![image](https://user-images.githubusercontent.com/92330130/206320523-d3c29f8b-b6da-4621-b97a-aaeefd93956c.png)
+
+After having selected a region, you can now go into the Results tab to have a better view of the region you select before. Do know that moving the graph around in this preview area will also update the region in the Data tab.
+
+![image](https://user-images.githubusercontent.com/92330130/206320669-bf573847-d249-4ed5-a811-05da3c983ae7.png)
 
