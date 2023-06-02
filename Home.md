@@ -20,6 +20,7 @@ In order for the time of flight (TOF) functions to work, C++ was used (Python wa
 * requests
 * Spinmob - 3.5.17
 * uproot - 5.0.7
+* superqt
 
 
 # DO NOTE THAT SINCE A V2 IS CURRENTLY BEING CREATED THE WIKI IS NOT UP TO DATE. A LARGE PART OF THE WIKI WILL CHANGE WHEN V2 IS RELEASED!
