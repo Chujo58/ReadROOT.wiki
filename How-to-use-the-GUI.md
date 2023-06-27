@@ -38,3 +38,12 @@ Aside from the CoMPASS tab, there is also a graph tab inside the GUI. Here, a lo
 On the left side, next to the plot window, are placed all the CoMPASS graph buttons. Hovering on them will show you what graph it will create. Pressing on any of the graph buttons will make the GUI look for the `.root` files saved inside the folder selected:
 ![image](https://github.com/Chujo58/ReadROOT/assets/92330130/4a7825d3-197a-4d24-9812-dfc046511b1f)
 Here, the GUI is looking inside the `RAW` folder which contains the raw root files and disabled channels 2 and 3. This is a security measure to avoid errors when plotting. The disabled buttons correspond to root files that are completely empty. On the first load, this disabling feature might take a while to update. Afterward, if the type of root file isn't changed, it will use the information previously saved.
+
+### Changing plot settings
+![image](https://github.com/Chujo58/ReadROOT/assets/92330130/b47fb708-9341-4e99-9424-406dddb54496)
+On the right side of the plot window, all the settings used for the plots are shown:
+* Title: Changes the title of the graph. This setting is automatically updated to the run's folder name.
+* Legend: Shows the legend.
+* Line - Name: Changes the line of the name. This will most of the time be automatically set when plotting, though it can be changed.
+* Line - Pen Color: Changes the outline color of the graph. This setting will open a color picker.
+* Line - Brush Color: Changes the fill color of the graph. This setting will open a color picker.
