@@ -130,7 +130,16 @@ The `get_cpp_tofvse_hist` function will read the TOF data saved from a `.csv` fi
 Originally, the `_root_reader` class was made to look for files using `Tkinter`'s filedialog window. Not all of the CoMPASS histograms were coded into it; it is missing all the 2D histograms using the TOF's data. For those histograms, it is easier to use the newer version.
 
 ### `_root_reader.__getdata__`
-The `__getdata__` function takes in a file path, a specified `TTree` key, and a boolean to downcast the data from unsigned integers to integers. The `TTree` key is used to access the data of the `.root` file. This function will return a `pandas.DataFrame` containing all the data from the `.root` file plus the calculated `PSD` values.
+The `__getdata__` function takes in a file path, a specified `TTree` key, and a boolean to downcast the data from unsigned integers to integers. The `TTree` key is used to access the data of the `.root` file. This function will return a `pandas.DataFrame` containing all the data from the `.root` file plus the calculated PSD values.
+
+### `_root_reader.__energyhist__`
+The `__energyhist__` function needs a file path. It will read the data using `__getdata__` and then return a 1D histogram of the energy.
+
+### `_root_reader.__psdhist__`
+The `__psdhist__` function needs a file path. It will read the data using `__getdata__` and then return a 1D histogram of the PSD.
+
+### `_root_reader.__timehist__`
+The `__timehist__` function needs a file path. It will read the data using `__getdata__` and then return a 1D histogram of the time.
 
 ## How to use the new version
 
