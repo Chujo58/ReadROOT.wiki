@@ -35,7 +35,7 @@ Once the folder is loaded correctly, the GUI will update and show the informatio
 ## Using the GUI to plot the CoMPASS graphs
 Aside from the CoMPASS tab, there is also a graph tab inside the GUI. Here, a lot of different settings can be changed to modify the plot you want to make.
 ![image](https://github.com/Chujo58/ReadROOT/assets/92330130/675f0076-d2cc-4e5f-8ac5-150656c90c26)
-On the left side, next to the plot window, are placed all the CoMPASS graph buttons. Hovering on them will show you what graph it will create. Pressing on any of the graph buttons will make the GUI look for the `.root` files saved inside the folder selected:
+On the left side, next to the plot window, are placed all the CoMPASS graph buttons. Hovering on them will show you what histogram it will create. Pressing on any of the graph buttons will make the GUI look for the `.root` files saved inside the folder selected:
 ![image](https://github.com/Chujo58/ReadROOT/assets/92330130/4a7825d3-197a-4d24-9812-dfc046511b1f)
 Here, the GUI is looking inside the `RAW` folder which contains the raw root files and disabled channels 2 and 3. This is a security measure to avoid errors when plotting. The disabled buttons correspond to root files that are completely empty. On the first load, this disabling feature might take a while to update. Afterward, if the type of root file isn't changed, it will use the information previously saved.
 
@@ -45,8 +45,8 @@ On the right side of the plot window, all the settings used for the plots are sh
 * Legend: Shows the legend.
 * Line settings
    * Name: Changes the line of the name. This will most of the time be automatically set when plotting, though it can be changed.
-   * Pen Color: Changes the outline color of the graph. This setting will open a color picker.
-   * Brush Color: Changes the fill color of the graph. This setting will open a color picker.
+   * Pen Color: Changes the outline color of the histogram. This setting will open a color picker.
+   * Brush Color: Changes the fill color of the histogram. This setting will open a color picker.
 * Grid settings
    * X Axis: Toggles the grid for the x-axis.
    * Y-Axis: Toggles the grid for the y-axis.
@@ -66,6 +66,13 @@ On the right side of the plot window, all the settings used for the plots are sh
    * Minimum bin: For ranged histograms (Time and TOF), minimum value for the bins.
    * Maximum bin: For ranged histograms (Time and TOF), maximum value for the bins.
 
+### Saving changes made to a selected histogram and deleting lines
+If the plot settings are modified, they can be saved. For example, if you need to see the histogram with fewer bins, or you want to change the fill color of your histogram to make it look better, the `Save` button allows you to save those changes. All settings will work on 1D histograms. For 2D histograms, only the number of bins will update the graph. 
+
+If you no longer need a histogram, it can be deleted without clearing everything on the graph and restarting. The selection box left to the `Save` button allows you to select a line and then delete it if needed.
+
+Changing the selected line will also change the opacity of all the other lines. This makes it so that more than one histogram can be seen on your graph without it being a nightmare.
+
 ## Using the GUI to run the TOF analysis
 Some buttons will trigger the TOF Settings collapsible section to open. The TOF histogram, Energy vs Energy histogram, and TOF vs Energy buttons will force the collapsible to open.
 ![image](https://github.com/Chujo58/ReadROOT/assets/92330130/273f0acb-0ec7-48ab-98bd-833339a1ee8e)
@@ -77,9 +84,9 @@ One way to plot those histograms is to use the root type `FILTERED` (which conta
 If changing the time window is important for your analysis, it can be changed using the Window time `QQuantity` object placed in the GUI above the start and stop channel buttons and under the sliders. The time scale can be changed to whatever value needed. This `QQuantity` object might not show you all the units you want. Since this object is from the [superqt](https://github.com/pyapp-kit/superqt) library, you can directly modify the [superqt](https://github.com/pyapp-kit/superqt) files to have the missing units. This file to modify should be in the `site-packages` of your Python version in the folder `superqt/spinbox/_quantity.py`. You will want to add to the `"[time]"` in `DEFAULT_OPTIONS ` the units `"us"`, `"ns"` and `"ps"`.
 
 ### Running the TOF
-Before running the TOF, you need to select the start channel and stop channel. If some files do not contain data, they will be disabled and will not be used for the TOF. If an energy cut needs to be performed, the ROI button symbolized by the swiping finger next to the `Calculate TOF` button will allow two regions of interest to be added to the graph. The regions can only be updated with the ranged sliders placed above the buttons. Note that the range of the slider will be updated every time a new graph is added, meaning that the energy histogram should first be plotted before plotting a TOF histogram with cuts.
+Before running the TOF, you need to select the start channel and stop channel. If some files do not contain data, they will be disabled and will not be used for the TOF. If an energy cut needs to be performed, the ROI button symbolized by the swiping finger next to the `Calculate TOF` button will allow two regions of interest to be added to the graph section. The regions can only be updated with the ranged sliders placed above the buttons. Note that the range of the slider will be updated every time a new histogram is added, meaning that the energy histogram should first be plotted before plotting a TOF histogram with cuts.
 
-Toggling the `Calculate TOF` button will force the analysis to run. After the analysis is done, all the data used to make the graph will be saved in a `.csv` file compressed with `bz2` for a smaller file size. This `csv` file will be saved in the acquisition folder selected beforehand in a new folder called `TOF Data`. The `csv` file will be named according to the channels, window and cuts used: `foldername_tree_start chn_stop chn_window_cuts.csv` where `tree` is the type of root file and `cuts` is a tuple containing the start and stop cuts.
+Toggling the `Calculate TOF` button will force the analysis to run. After the analysis is done, all the data used to make the histograms will be saved in a `.csv` file compressed with `bz2` for a smaller file size. This `csv` file will be saved in the acquisition folder selected beforehand in a new folder called `TOF Data`. The `csv` file will be named according to the channels, window and cuts used: `foldername_tree_start chn_stop chn_window_cuts.csv` where `tree` is the type of root file and `cuts` is a tuple containing the start and stop cuts.
 
 ### Reloading the TOF data from a `csv` file
-Since the data is saved in a `csv` file, it is easy to load it back up. The selection box under the `Calculate TOF` button allows you to reload the data from the selected file. The check mark next to the selection box is to confirm the choice and to force the GUI to reload your selected `csv` file. You also do not have to rerun the TOF if you want to plot another graph, the `csv` file contains all the data needed for all three histograms needing the TOF.
+Since the data is saved in a `csv` file, it is easy to load it back up. The selection box under the `Calculate TOF` button allows you to reload the data from the selected file. The check mark next to the selection box is to confirm the choice and to force the GUI to reload your selected `csv` file. You also do not have to rerun the TOF if you want to plot another histogram, the `csv` file contains all the data needed for all three histograms needing the TOF.
