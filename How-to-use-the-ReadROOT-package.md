@@ -107,6 +107,14 @@ Currently, `read_root` contains two different readers. The first and original ve
 ### `read_root.define_cut`
 The `define_cut` function takes as input a minimum value `start`, a maximum value `stop` and some data `data_set`. It will return all the indexes that match the defined cut.
 
+### `get_unfiltered`
+The `get_unfiltered` function takes a DataFrame containing a `.root` file's data as input. Looking at the `Flags` of the `.root` file, it only keeps the data that has a flag equal to `16384`. The returned DataFrame contains only the unfiltered data, so no pileup events or saturation events.
+
+### `generate_csv_name`
+The `generate_csv_name` function takes a file path `file_path`, a start channel `start`, a stop channel `stop`, and a time window `window` as input. Cuts on the data can be specified and will be added at the end of the newly generated file name:
+```
+{run_folder}_{tree_folder}_CH{start}-CH{stop}_{window}_{cuts}.csv
+```
 
 
 ## How to use the old version
