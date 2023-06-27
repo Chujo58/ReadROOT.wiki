@@ -144,5 +144,11 @@ The `__timehist__` function needs a file path. It will read the data using `__ge
 ### `_root_reader.__tofhist__`
 The `__tofhist__` function needs two file paths. Both files will be read and the data from those files will then be binned. This function will return a 1D histogram of the time difference between the two selected files.
 
+### `_root_reader.__CPPTOF__`
+The `__CPPTOF__` function needs two file paths, two cuts, and a time window specified in picoseconds. This function will use the C++ code to find the events that coincide and will return their time difference.
+> If this function returns an error about a header not being found, this means you need to redo the file configuration for this function to work. The configuration can be done with another part of the ReadROOT package. See
+
 ## How to use the new version
+
+# The IOClasses
 
