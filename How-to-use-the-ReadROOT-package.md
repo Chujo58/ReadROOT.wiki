@@ -115,7 +115,6 @@ The `generate_csv_name` function takes a file path `file_path`, a start channel 
 ```
 {run_folder}_{tree_folder}_CH{start}-CH{stop}_{window}_{cuts}.csv
 ```
-
 ### `get_cpp_tof_hist`
 The `get_cpp_tof_hist` function will read the TOF data saved from a `.csv` file compressed with `bz2`. It will return the histogram's data for the TOF, so the time difference between the start and the stop channel.
 
@@ -125,8 +124,8 @@ The `get_cpp_evse_hist` function will read the TOF data saved from a `.csv` file
 ### `get_cpp_tofvse_hist`
 The `get_cpp_tofvse_hist` function will read the TOF data saved from a `.csv` file compressed with `bz2`. It will return a 2D histogram containing the TOF data and the stop energies.
 
-
 ## How to use the old version
+> It is a better idea to use the newer version of the reader. It is more efficient and easier to use.
 
 ## How to use the new version
 
