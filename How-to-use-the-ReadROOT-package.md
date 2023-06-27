@@ -141,5 +141,8 @@ The `__psdhist__` function needs a file path. It will read the data using `__get
 ### `_root_reader.__timehist__`
 The `__timehist__` function needs a file path. It will read the data using `__getdata__` and then return a 1D histogram of the time.
 
+### `_root_reader.__tofhist__`
+The `__tofhist__` function needs two file paths. Both files will be read and the data from those files will then be binned. This function will return a 1D histogram of the time difference between the two selected files.
+
 ## How to use the new version
 
