@@ -9,11 +9,23 @@ The last line `r.guiv2()` will create a `GUIv2` instance, a class defined in `re
 # The GUI
 Once the GUI is called, this is the window that should be shown:
 ![image](https://github.com/Chujo58/ReadROOT/assets/92330130/1b75148d-de80-450c-bf8a-83732bbb7404)
-The GUI here is in light mode, but the GUI is capable of changing to dark mode if your computer uses it. The automatic detection of your computer's theme will only work on Windows, but you can still specify if you want the GUI in light mode or dark mode with the following command:
+The GUI here is in light mode, but the GUI is capable of changing to dark mode if your computer uses it. If the auto-detection doesn't work, or you want to force it into a specific theme, adding `dark_theme=True` will force the GUI's theme to be dark. 
+
+Another thing that the GUI can do is scale according to your computer's scale factor. Getting the computer's screen scale factor will only work on Windows, but it is possible to specify the ratio with `ratio=2` for example.
+
+### Other parameters that can be passed to the GUI and how to pass them
+* full_screen (bool): Forces the GUI to show in full screen
+* show (bool): Shows the GUI (by default on True)
 ```
-r.guiv2(dark_theme=True)
+r.guiv2(full_screen = True, show = True, ratio=2)
 ```
-This will force the GUI to be in dark mode.
 
+## Using the GUI to get CoMPASS run information
+The GUI comes with a CoMPASS tab. This tab contains a version of the CoMPASS original GUI. Information such as the run time, board information, or settings used during the run can be found in the CoMPASS tab. For the CoMPASS settings, a channel can be selected to show what settings are being used.
 
+![image](https://github.com/Chujo58/ReadROOT/assets/92330130/398cd525-04c5-4335-baba-119e46612de0)
+Changing the channel will update the settings if they are different. Otherwise, the settings will not change and show the settings set on the board.
 
+### Selecting a folder
+Pressing the folder button on the top left of the GUI will open a file explorer, allowing you to navigate to the saved CoMPASS acquisition.
+![image](https://github.com/Chujo58/ReadROOT/assets/92330130/0085f959-92e9-43ee-bd51-09ac03055229)
