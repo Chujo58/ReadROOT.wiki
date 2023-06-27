@@ -81,4 +81,5 @@ Before running the TOF, you need to select the start channel and stop channel. I
 
 Toggling the `Calculate TOF` button will force the analysis to run. After the analysis is done, all the data used to make the graph will be saved in a `.csv` file compressed with `bz2` for a smaller file size. This `csv` file will be saved in the acquisition folder selected beforehand in a new folder called `TOF Data`. The `csv` file will be named according to the channels, window and cuts used: `foldername_tree_start chn_stop chn_window_cuts.csv` where `tree` is the type of root file and `cuts` is a tuple containing the start and stop cuts.
 
+### Reloading the TOF data from a `csv` file
 Since the data is saved in a `csv` file, it is easy to load it back up. The selection box under the `Calculate TOF` button allows you to reload the data from the selected file. The check mark next to the selection box is to confirm the choice and to force the GUI to reload your selected `csv` file. You also do not have to rerun the TOF if you want to plot another graph, the `csv` file contains all the data needed for all three histograms needing the TOF.
