@@ -40,10 +40,28 @@ On the left side, next to the plot window, are placed all the CoMPASS graph butt
 Here, the GUI is looking inside the `RAW` folder which contains the raw root files and disabled channels 2 and 3. This is a security measure to avoid errors when plotting. The disabled buttons correspond to root files that are completely empty. On the first load, this disabling feature might take a while to update. Afterward, if the type of root file isn't changed, it will use the information previously saved.
 
 ### Changing plot settings
-![image](https://github.com/Chujo58/ReadROOT/assets/92330130/b47fb708-9341-4e99-9424-406dddb54496)
 On the right side of the plot window, all the settings used for the plots are shown:
 * Title: Changes the title of the graph. This setting is automatically updated to the run's folder name.
 * Legend: Shows the legend.
-* Line - Name: Changes the line of the name. This will most of the time be automatically set when plotting, though it can be changed.
-* Line - Pen Color: Changes the outline color of the graph. This setting will open a color picker.
-* Line - Brush Color: Changes the fill color of the graph. This setting will open a color picker.
+* Line settings
+   * Name: Changes the line of the name. This will most of the time be automatically set when plotting, though it can be changed.
+   * Pen Color: Changes the outline color of the graph. This setting will open a color picker.
+   * Brush Color: Changes the fill color of the graph. This setting will open a color picker.
+* Grid settings
+   * X Axis: Toggles the grid for the x-axis.
+   * Y-Axis: Toggles the grid for the y-axis.
+* Axis settings
+   * X Label: Changes the text of the x-axis label.
+   * Y Label: Changes the text of the y-axis label.
+   * X Log Scale: Toggle the log scale for the x-axis.
+   * Y Log Scale: Toggle the log scale for the y-axis.
+   * Min X: Minimum value shown for the x-axis.
+   * Max X: Maximum value shown for the x-axis.
+   * Min Y: Minimum value shown for the y-axis.
+   * Max Y: Maximum value shown for the y-axis
+* Histogram settings:
+   * X Axis bins: Number of bins used for 1D histograms.
+   * Y Axis bins: Number of bins used for the 2D histograms' y-axis.
+   * Fill Level: Y value level after which we fill the histograms with the Brush Color.
+   * Minimum bin: For ranged histograms (Time and TOF), minimum value for the bins.
+   * Maximum bin: For ranged histograms (Time and TOF), maximum value for the bins.
