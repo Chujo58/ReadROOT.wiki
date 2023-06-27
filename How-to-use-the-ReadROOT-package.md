@@ -94,3 +94,22 @@ Toggling the `Calculate TOF` button will force the analysis to run. After the an
 
 ### Reloading the TOF data from a `csv` file
 Since the data is saved in a `csv` file, it is easy to load it back up. The selection box under the `Calculate TOF` button allows you to reload the data from the selected file. The check mark next to the selection box is to confirm the choice and to force the GUI to reload your selected `csv` file. You also do not have to rerun the TOF if you want to plot another histogram, the `csv` file contains all the data needed for all three histograms needing the TOF.
+
+
+# The ROOT Reader
+To use the `.root` file reader coded in the ReadROOT package, we can import the reader straight from ReadROOT
+```
+>>> from ReadROOT import read_root as reader
+```
+Currently, `read_root` contains two different readers. The first and original version was used with the old GUI and used C++ for the TOF analysis. The second version is currently used by the new GUI. `read_root` can also be used on its own to read root files.
+
+## General purpose functions
+### `read_root.define_cut`
+The `define_cut` function takes as input a minimum value `start`, a maximum value `stop` and some data `data_set`. It will return all the indexes that match the defined cut.
+
+
+
+## How to use the old version
+
+## How to use the new version
+
