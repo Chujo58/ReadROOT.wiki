@@ -103,29 +103,34 @@ To use the `.root` file reader coded in the ReadROOT package, we can import the 
 ```
 Currently, `read_root` contains two different readers. The first and original version was used with the old GUI and used C++ for the TOF analysis. The second version is currently used by the new GUI. `read_root` can also be used on its own to read root files.
 
-## General purpose functions
+## General purpose functions of `read_root`
 ### `read_root.define_cut`
 The `define_cut` function takes as input a minimum value `start`, a maximum value `stop` and some data `data_set`. It will return all the indexes that match the defined cut.
 
-### `get_unfiltered`
+### `read_root.get_unfiltered`
 The `get_unfiltered` function takes a DataFrame containing a `.root` file's data as input. Looking at the `Flags` of the `.root` file, it only keeps the data that has a flag equal to `16384`. The returned DataFrame contains only the unfiltered data, so no pileup events or saturation events.
 
-### `generate_csv_name`
+### `read_root.generate_csv_name`
 The `generate_csv_name` function takes a file path `file_path`, a start channel `start`, a stop channel `stop`, and a time window `window` as input. Cuts on the data can be specified and will be added at the end of the newly generated file name:
 ```
 {run_folder}_{tree_folder}_CH{start}-CH{stop}_{window}_{cuts}.csv
 ```
-### `get_cpp_tof_hist`
+### `read_root.get_cpp_tof_hist`
 The `get_cpp_tof_hist` function will read the TOF data saved from a `.csv` file compressed with `bz2`. It will return the histogram's data for the TOF, so the time difference between the start and the stop channel.
 
-### `get_cpp_evse_hist`
+### `read_root.get_cpp_evse_hist`
 The `get_cpp_evse_hist` function will read the TOF data saved from a `.csv` file compressed with `bz2`. It will return a 2D histogram containing the start energies and stop energies.
 
-### `get_cpp_tofvse_hist`
+### `read_root.get_cpp_tofvse_hist`
 The `get_cpp_tofvse_hist` function will read the TOF data saved from a `.csv` file compressed with `bz2`. It will return a 2D histogram containing the TOF data and the stop energies.
 
-## How to use the old version
+## How to use the old version `_root_reader`
 > It is a better idea to use the newer version of the reader. It is more efficient and easier to use.
+
+Originally, the `_root_reader` class was made to look for files using `Tkinter`'s filedialog window. Not all of the CoMPASS histograms were coded into it; it is missing all the 2D histograms using the TOF's data. For those histograms, it is easier to use the newer version.
+
+### `_root_reader.__getdata__`
+The `__getdata__` function takes in a file path, a specified `TTree` key, and a boolean to downcast the data from unsigned integers to integers. The `TTree` key is used to access the data of the `.root` file. This function will return a `pandas.DataFrame` containing all the data from the `.root` file plus the calculated `PSD` values.
 
 ## How to use the new version
 
