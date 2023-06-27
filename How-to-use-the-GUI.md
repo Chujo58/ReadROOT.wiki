@@ -67,11 +67,14 @@ On the right side of the plot window, all the settings used for the plots are sh
    * Maximum bin: For ranged histograms (Time and TOF), maximum value for the bins.
 
 ### Saving changes made to a selected histogram and deleting lines
-If the plot settings are modified, they can be saved. For example, if you need to see the histogram with fewer bins, or you want to change the fill color of your histogram to make it look better, the `Save` button allows you to save those changes. All settings will work on 1D histograms. For 2D histograms, only the number of bins will update the graph. 
+If the plot settings are modified, they can be saved. For example, if you need to see the histogram with fewer bins, or you want to change the fill color of your histogram to make it look better, the `Save` button allows you to save those changes. All settings will work on 1D histograms. For 2D histograms, only the number of bins will update the histogram. 
 
-If you no longer need a histogram, it can be deleted without clearing everything on the graph and restarting. The selection box left to the `Save` button allows you to select a line and then delete it if needed.
+If you no longer need a histogram, it can be deleted without clearing everything in the graph section and restarting. The selection box left to the `Save` button allows you to select a line and then delete it if needed.
 
 Changing the selected line will also change the opacity of all the other lines. This makes it so that more than one histogram can be seen on your graph without it being a nightmare.
+
+### Saving a screenshot of the graph section
+The camera icon button on the left side of the graph tab allows you to save a screenshot in the `SCREENSHOTS` folder of the selected acquisition folder. It will only save what's inside the graph section and the screenshot will be named after the graph title and the time of day.
 
 ## Using the GUI to run the TOF analysis
 Some buttons will trigger the TOF Settings collapsible section to open. The TOF histogram, Energy vs Energy histogram, and TOF vs Energy buttons will force the collapsible to open.
