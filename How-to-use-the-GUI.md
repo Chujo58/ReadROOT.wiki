@@ -24,8 +24,17 @@ r.guiv2(full_screen = True, show = True, ratio=2)
 The GUI comes with a CoMPASS tab. This tab contains a version of the CoMPASS original GUI. Information such as the run time, board information, or settings used during the run can be found in the CoMPASS tab. For the CoMPASS settings, a channel can be selected to show what settings are being used.
 
 ![image](https://github.com/Chujo58/ReadROOT/assets/92330130/398cd525-04c5-4335-baba-119e46612de0)
-Changing the channel will update the settings if they are different. Otherwise, the settings will not change and show the settings set on the board.
+Changing the channel will update the settings if they are different. Otherwise, the settings will not change and will show the settings set on the board.
 
 ### Selecting a folder
 Pressing the folder button on the top left of the GUI will open a file explorer, allowing you to navigate to the saved CoMPASS acquisition.
 ![image](https://github.com/Chujo58/ReadROOT/assets/92330130/0085f959-92e9-43ee-bd51-09ac03055229)
+
+Once the folder is loaded correctly, the GUI will update and show the information from the selected run. Loading a folder will also update the graph title.
+
+## Using the GUI to plot the CoMPASS graphs
+Aside from the CoMPASS tab, there is also a graph tab inside the GUI. Here, a lot of different settings can be changed to modify the plot you want to make.
+![image](https://github.com/Chujo58/ReadROOT/assets/92330130/675f0076-d2cc-4e5f-8ac5-150656c90c26)
+On the left side, next to the plot window, are placed all the CoMPASS graph buttons. Hovering on them will show you what graph it will create. Pressing on any of the graph buttons will make the GUI look for the `.root` files saved inside the folder selected:
+![image](https://github.com/Chujo58/ReadROOT/assets/92330130/4a7825d3-197a-4d24-9812-dfc046511b1f)
+Here, the GUI is looking inside the `RAW` folder which contains the raw root files and disabled channels 2 and 3. This is a security measure to avoid errors when plotting. The disabled buttons correspond to root files that are completely empty. On the first load, this disabling feature might take a while to update. Afterward, if the type of root file isn't changed, it will use the information previously saved.
