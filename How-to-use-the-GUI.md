@@ -65,3 +65,13 @@ On the right side of the plot window, all the settings used for the plots are sh
    * Fill Level: Y value level after which we fill the histograms with the Brush Color.
    * Minimum bin: For ranged histograms (Time and TOF), minimum value for the bins.
    * Maximum bin: For ranged histograms (Time and TOF), maximum value for the bins.
+
+## Using the GUI to run the TOF analysis
+Some buttons will trigger the TOF Settings collapsible section to open. The TOF histogram, Energy vs Energy histogram, and TOF vs Energy buttons will force the collapsible to open.
+![image](https://github.com/Chujo58/ReadROOT/assets/92330130/273f0acb-0ec7-48ab-98bd-833339a1ee8e)
+In this collapsible section, two sets of sliders and buttons will work for the start and stop channels. Since the TOF requires at least two working files, using it with less than two files will not work.
+
+One way to plot those histograms is to use the root type `FILTERED` (which contains the TOF data if the TOF was run on CoMPASS beforehand) and select two viable files. This will simply plot the histogram selected. The only downside of this method is that it requires you to run the TOF on CoMPASS. The time window cannot be changed using this method, meaning this set of data is only good for one window.
+
+### Choosing a time window and running the TOF
+If changing the time window is important for your analysis, it can be changed using the QQuantity object placed in the GUI above the start and stop channel buttons and under the sliders. The time scale can be changed to whatever value needed. This QQuantity object might not show you all the units you want. Since this object is from the superqt library, you can directly modify the superqt file to have the missing units. This file should be in the `site-packages` of your Python version in the folder `superqt/spinbox/_quantity.py`. You will want to add to the `"[time]"` in `DEFAULT_OPTIONS ` the units `"us"`, `"ns"` and `"ps"`.
