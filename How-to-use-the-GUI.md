@@ -38,6 +38,8 @@ On the left side, next to the plot window, are placed all the CoMPASS graph butt
 ![image](https://github.com/Chujo58/ReadROOT/assets/92330130/4a7825d3-197a-4d24-9812-dfc046511b1f)
 Here, the GUI is looking inside the `RAW` folder which contains the raw root files and disabled channels 2 and 3. This is a security measure to avoid errors when plotting. The disabled buttons correspond to root files that are completely empty. On the first load, this disabling feature might take a while to update. Afterward, if the type of root file isn't changed, it will use the information previously saved.
 
+To confirm your histogram selection, the `Plot` button can be clicked (the `Plot` button is above the `Clear` button). Once a histogram is added to the graph section, the histogram selection will update to the histograms added on the graph section.
+
 ### Changing plot settings
 On the right side of the plot window, all the settings used for the plots are shown:
 * Title: Changes the title of the graph. This setting is automatically updated to the run's folder name.
