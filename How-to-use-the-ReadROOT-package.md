@@ -85,7 +85,7 @@ In this collapsible section, two sets of sliders and buttons will work for the s
 One way to plot those histograms is to use the root type `FILTERED` (which contains the TOF data if the TOF was run on CoMPASS beforehand) and select two viable files. This will simply plot the histogram selected. The only downside of this method is that it requires you to run the TOF on CoMPASS. The time window cannot be changed using this method, meaning this set of data is only good for one window.
 
 ### Choosing a time window
-If changing the time window is important for your analysis, it can be changed using the Window time `QQuantity` object placed in the GUI above the start and stop channel buttons and under the sliders. The time scale can be changed to whatever value needed. This `QQuantity` object might not show you all the units you want. Since this object is from the [superqt](https://github.com/pyapp-kit/superqt) library, you can directly modify the [superqt](https://github.com/pyapp-kit/superqt) files to have the missing units. This file to modify should be in the `site-packages` of your Python version in the folder `superqt/spinbox/_quantity.py`. You will want to add to the `"[time]"` in `DEFAULT_OPTIONS ` the units `"us"`, `"ns"` and `"ps"`.
+If changing the time window is important for your analysis, it can be changed using the Window time `QQuantity` object placed in the GUI above the start and stop channel buttons and under the sliders. The time scale can be changed to whatever value needed. This `QQuantity` object might not show you all the units you want. Since this object is from the [superqt](https://github.com/pyapp-kit/superqt) library, you can directly modify the [superqt](https://github.com/pyapp-kit/superqt) files to have the missing units. This file to modify should be in the `site-packages` of your `Python` version in the folder `superqt/spinbox/_quantity.py`. You will want to add to the `"[time]"` in `DEFAULT_OPTIONS ` the units `"us"`, `"ns"` and `"ps"`.
 
 ### Running the TOF
 Before running the TOF, you need to select the start channel and stop channel. If some files do not contain data, they will be disabled and will not be used for the TOF. If an energy cut needs to be performed, the ROI button symbolized by the swiping finger next to the `Calculate TOF` button will allow two regions of interest to be added to the graph section. The regions can only be updated with the ranged sliders placed above the buttons. 
@@ -181,4 +181,15 @@ The `FileExplorer` class simply uses `Tkinter`'s filedialog. You can either ask 
 >>> file_explorer.FindFiles()
 >>> #For folders:
 >>> file_explorer.FindFolder()
+```
+
+## `Configuration` Class
+The `Configuration` class will allow you to save the paths to the `C++` header files needed for the `C++` code. In order to create a configuration, a name and a `.json` file are used to first initialize the configuration. If the configuration already exists in the `.json` file, it can be loaded back up. If you just made a new configuration, you can save it to a `.json` file or simply keep it in memory (this will be deleted if `Python` is closed).
+
+### Search for the `C++` header files, loading a configuration and saving a configuration
+By default creating a `Configuration` instance will not do anything. After calling `find_required_headers` the `Configuration`'s required headers and pybind headers will be updated. By default, only 3 header files are needed. If extra files are needed the number of required headers can be changed using `set_required_headers`. If `autosave` is set to `True`, the `Configuration` instance will automatically be saved to the selected `.json` file.
+```
+>>> import ReadROOT as r
+>>> new_config = r.config("Name of your configuration", "config.json") #Here we use "config.json" since this file already exists in the ReadROOT package.
+>>> new_config.find_required_headers(autosave=True) #This will allow you to look for the header files and automatically save their path in the json file.
 ```
