@@ -204,3 +204,10 @@ After making a `Configuration`, it is possible to update two `C++` files. The fo
 >>> new_setup = r.setup("wrap.cpp")
 >>> new_setup.load_pybind11(new_config)
 ```
+
+## Forcing ReadROOT to reload its configuration
+Currently, the `config.json` file (file that comes with ReadROOT and contains some saved configurations) contains an extra parameter called `LoadConfig`. If set to `True`, upon importing the ReadROOT package, you will be able to select a `Configuration` in the list of configurations saved in `config.json`. If you want to force the configuration reload, the following commands can be executed:
+```
+>>> import ReadROOT as r
+>>> r.do_config()
+```
