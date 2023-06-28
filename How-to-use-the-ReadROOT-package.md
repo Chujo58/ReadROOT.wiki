@@ -133,6 +133,11 @@ Originally, the `_root_reader` class was made to look for files using `Tkinter`'
 >>> from ReadROOT import read_root as reader
 >>> old_reader = reader._root_reader
 ```
+If only the reader is needed, the following commands can be executed instead:
+```
+>>> import ReadROOT as r
+>>> old_reader = r.reader
+```
 
 ### `_root_reader.__getdata__`
 The `__getdata__` function takes in a file path, a specified `TTree` key, and a boolean to downcast the data from unsigned integers to integers. The `TTree` key is used to access the data of the `.root` file. This function will return a `pandas.DataFrame` containing all the data from the `.root` file plus the calculated PSD values.
