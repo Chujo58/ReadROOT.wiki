@@ -16,7 +16,7 @@ Another thing that the GUI can do is scale according to your computer's scale fa
 * full_screen (bool): Forces the GUI to show in full screen
 * show (bool): Shows the GUI (by default on True)
 ```
-r.guiv2(full_screen = True, show = True, ratio=2)
+>>> r.guiv2(full_screen = True, show = True, ratio=2)
 ```
 
 ## Using the GUI to get CoMPASS run information
@@ -128,7 +128,11 @@ The `get_cpp_tofvse_hist` function will read the TOF data saved from a `.csv` fi
 ## How to use the old version `_root_reader`
 > It is a better idea to use the newer version of the reader. It is more efficient and easier to use.
 
-Originally, the `_root_reader` class was made to look for files using `Tkinter`'s filedialog window. Not all of the CoMPASS histograms were coded into it; it is missing all the 2D histograms using the TOF's data. For those histograms, it is easier to use the newer version.
+Originally, the `_root_reader` class was made to look for files using `Tkinter`'s filedialog window. Not all of the CoMPASS histograms were coded into it; it is missing all the 2D histograms using the TOF's data. For those histograms, it is easier to use the newer version. To use the old reader, the following commands can be executed:
+```
+>>> from ReadROOT import read_root as reader
+>>> old_reader = reader._root_reader
+```
 
 ### `_root_reader.__getdata__`
 The `__getdata__` function takes in a file path, a specified `TTree` key, and a boolean to downcast the data from unsigned integers to integers. The `TTree` key is used to access the data of the `.root` file. This function will return a `pandas.DataFrame` containing all the data from the `.root` file plus the calculated PSD values.
