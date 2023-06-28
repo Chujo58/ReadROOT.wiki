@@ -197,6 +197,7 @@ The `get_time_hist` function returns the time histogram of the selected file. Th
 
 ### `root_reader_v2.get_tof_hist`
 > This function (like all functions requiring the TOF data) needs two `.root` files to be used. If we do not have two files, and said two files do not have the same length of data, the function will return `None`.
+
 The `get_tof_hist` function returns the TOF histogram of the selection file. This is the time difference between two different files. The TOF histogram is a ranged histogram, meaning that a minimum and maximum value can be selected to change the histogram. A number of bins can be specified to change how many bins the returned histogram will have.
 
 # The IOClasses
