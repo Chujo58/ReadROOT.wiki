@@ -193,3 +193,14 @@ By default creating a `Configuration` instance will not do anything. After calli
 >>> new_config = r.config("Name of your configuration", "config.json") #Here we use "config.json" since this file already exists in the ReadROOT package.
 >>> new_config.find_required_headers(autosave=True) #This will allow you to look for the header files and automatically save their path in the json file.
 ```
+## `SetUpCpp` Class
+The `SetUpCpp` class only needs a file path (a `C++` file) to update in order to be initialized. Using a selected configuration, one can update the `C++` files.
+### Update the `C++` code with the new header files
+After making a `Configuration`, it is possible to update two `C++` files. The following code will show you how to update both the `funcs.hpp` and `wrap.cpp` which are the two `C++` files that need to be updated if a different computer or `Python` version is used.
+```
+>>> import ReadROOT as r
+>>> new_setup = r.setup("funcs.hpp")
+>>> new_setup.load_configuration(new_config)
+>>> new_setup = r.setup("wrap.cpp")
+>>> new_setup.load_pybind11(new_config)
+```
