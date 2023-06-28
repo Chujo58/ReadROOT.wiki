@@ -190,7 +190,14 @@ The `open` function will try to open the `.root` file passed to the `root_reader
 The `get_energy_hist` function returns the energy histogram of the selected file. A number of bins can be specified to change how many bins the returned histogram will have. 
 
 ### `root_reader_v2.get_psd_hist`
-The `get_psd_hist` function returns the PSD histogram of the selected file. Since the PSD values do not exist by default in the `.root` files saved by CoMPASS. They are calculated the moment we use the `open` function. A number of bins can be specified to change how many bins the returned histogram will have.
+The `get_psd_hist` function returns the PSD histogram of the selected file. Since the PSD values do not exist by default in the `.root` files saved by CoMPASS. They are calculated the moment we use the `open` function. A number of bins can be specified to change how many bins the returned histogram will have. The range of the histogram will always be set to be from 0 to 1 since PSD values can only be in that range.
+
+### `root_reader_v2.get_time_hist`
+The `get_time_hist` function returns the time histogram of the selected file. This is basically the time difference between value 0 and value 1, value 1 and value 2, etc. This means that the data used for the histogram has one less value than the data from the `.root` file. The time histogram is also one of the few ranged histograms, meaning that a minimum and maximum value can be selected to change the histogram. A number of bins can be specified to change how many bins the returned histogram will have.
+
+### `root_reader_v2.get_tof_hist`
+> This function (like all functions requiring the TOF data) needs two `.root` files to be used. If we do not have two files, and said two files do not have the same length of data, the function will return `None`.
+The `get_tof_hist` function returns the TOF histogram of the selection file. This is the time difference between two different files. The TOF histogram is a ranged histogram, meaning that a minimum and maximum value can be selected to change the histogram. A number of bins can be specified to change how many bins the returned histogram will have.
 
 # The IOClasses
 The IOClasses that are coded in the ReadROOT package allow for some modification of the `C++` files. The current `C++` code needs very specific header files and to save time, the IOClasses allow to save a configuration. This means if you use a different computer, you can create and load different configurations of the `C++` header files.
