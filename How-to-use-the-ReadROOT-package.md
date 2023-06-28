@@ -167,7 +167,30 @@ The `__MCSgraph__` function takes as input on file. A histogram is used to find 
 ### `_root_reader.__transform_root_to_excel__`
 The `__transform_root_to_excel` is a function that shouldn't be used for large files. Since this takes the data from a `.root` file and places it inside a `.csv` file, it is possible for the `.csv` file to be quite large and not easy to read. This function doesn't compress the `.csv` file so there is no file size reduction implemented.
 
-## How to use the new version
+## How to use the new version `root_reader_v2`
+> This is the new version of the `.root` file reader. All CoMPASS histograms should work as expected, meaning they should return the same thing CoMPASS does.
+To use this new reader, the following commands can be executed:
+```
+>>> from ReadROOT import read_root
+>>> new_reader = read_root.root_reader_v2
+```
+If only the reader is needed, the following commands can be executed instead:
+```
+>>> import ReadROOT as r
+>>> new_reader = r.reader_v2
+```
+To create a `root_reader_v2` instance, a file path to a `.root` file and a `TTree` key must be passed to the function.
+
+> For all histograms made with the `root_reader_v2`, the data used to create the histogram is also returned with the histogram's data.
+
+### `root_reader_v2.open`
+The `open` function will try to open the `.root` file passed to the `root_reader_v2` instance. If the file cannot be opened or if there is no data in the file, `open` will return `None`. Otherwise, all TBranch of the `TTree`. The PSD values are then calculated and the timestamps are downcasted to integers if we do not need them in unsigned integers (only used for TOF). The `.root` file will then be closed and the function will return a `pandas.DataFrame` containing all the data plus the calculated PSD values.
+
+### `root_reader_v2.get_energy_hist`
+The `get_energy_hist` function returns the energy histogram of the selected file. A number of bins can be specified to change how many bins the returned histogram will have. 
+
+### `root_reader_v2.get_psd_hist`
+The `get_psd_hist` function returns the PSD histogram of the selected file. Since the PSD values do not exist by default in the `.root` files saved by CoMPASS. They are calculated the moment we use the `open` function. A number of bins can be specified to change how many bins the returned histogram will have.
 
 # The IOClasses
 The IOClasses that are coded in the ReadROOT package allow for some modification of the `C++` files. The current `C++` code needs very specific header files and to save time, the IOClasses allow to save a configuration. This means if you use a different computer, you can create and load different configurations of the `C++` header files.
