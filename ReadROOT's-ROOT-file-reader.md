@@ -57,7 +57,7 @@ The `__tofhist__` function needs two file paths. Both files will be read and the
 
 ### `_root_reader.__CPPTOF__`
 The `__CPPTOF__` function needs two file paths, two cuts, and a time window specified in picoseconds. This function will use the `C++` code to find the events that coincide and will return their time difference.
-> If this function returns an error about a header not being found, this means you need to redo the file configuration for this function to work. The configuration can be done with another part of the ReadROOT package. See the [IOClasses](https://github.com/Chujo58/ReadROOT/wiki/How-to-use-the-ReadROOT-package#the-ioclasses) to change the configuration.
+> If this function returns an error about a header not being found, this means you need to redo the file configuration for this function to work. The configuration can be done with another part of the ReadROOT package. See the [IOClasses](https://github.com/Chujo58/ReadROOT/wiki/ReadROOT's-IOClasses) to change the configuration.
 
 ### `_root_reader.__PSDvsE__`
 The `__PSDvsE__` function takes as input one file. After calculating the PSD values in `__getdata__`, the function returns a 2D histogram showing the PSD values against the energy values.
