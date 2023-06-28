@@ -100,7 +100,7 @@ Since the data is saved in a `csv` file, it is easy to load it back up. The sele
 # The ROOT Reader
 To use the `.root` file reader coded in the ReadROOT package, we can import the reader straight from ReadROOT
 ```
->>> from ReadROOT import read_root as reader
+>>> from ReadROOT import read_root
 ```
 Currently, `read_root` contains two different readers. The first and original version was used with the old GUI and used C++ for the TOF analysis. The second version is currently used by the new GUI. `read_root` can also be used on its own to read root files.
 
@@ -130,8 +130,8 @@ The `get_cpp_tofvse_hist` function will read the TOF data saved from a `.csv` fi
 
 Originally, the `_root_reader` class was made to look for files using `Tkinter`'s filedialog window. Not all of the CoMPASS histograms were coded into it; it is missing all the 2D histograms using the TOF's data. For those histograms, it is easier to use the newer version. To use the old reader, the following commands can be executed:
 ```
->>> from ReadROOT import read_root as reader
->>> old_reader = reader._root_reader
+>>> from ReadROOT import read_root
+>>> old_reader = read_root._root_reader
 ```
 If only the reader is needed, the following commands can be executed instead:
 ```
