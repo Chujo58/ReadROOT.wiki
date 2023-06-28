@@ -102,7 +102,7 @@ To use the `.root` file reader coded in the ReadROOT package, we can import the 
 ```
 >>> from ReadROOT import read_root
 ```
-Currently, `read_root` contains two different readers. The first and original version was used with the old GUI and used C++ for the TOF analysis. The second version is currently used by the new GUI. `read_root` can also be used on its own to read root files.
+Currently, `read_root` contains two different readers. The first and original version was used with the old GUI and used `C++` for the TOF analysis. The second version is currently used by the new GUI. `read_root` can also be used on its own to read root files.
 
 ## General purpose functions of `read_root`
 ### `read_root.define_cut`
@@ -155,7 +155,7 @@ The `__timehist__` function needs a file path. It will read the data using `__ge
 The `__tofhist__` function needs two file paths. Both files will be read and the data from those files will then be binned. This function will return a 1D histogram of the time difference between the two selected files.
 
 ### `_root_reader.__CPPTOF__`
-The `__CPPTOF__` function needs two file paths, two cuts, and a time window specified in picoseconds. This function will use the C++ code to find the events that coincide and will return their time difference.
+The `__CPPTOF__` function needs two file paths, two cuts, and a time window specified in picoseconds. This function will use the `C++` code to find the events that coincide and will return their time difference.
 > If this function returns an error about a header not being found, this means you need to redo the file configuration for this function to work. The configuration can be done with another part of the ReadROOT package. See the [IOClasses](https://github.com/Chujo58/ReadROOT/wiki/How-to-use-the-ReadROOT-package#the-ioclasses) to change the configuration.
 
 ### `_root_reader.__PSDvsE__`
@@ -170,4 +170,15 @@ The `__transform_root_to_excel` is a function that shouldn't be used for large f
 ## How to use the new version
 
 # The IOClasses
+The IOClasses that are coded in the ReadROOT package allow for some modification of the `C++` files. The current `C++` code needs very specific header files and to save time, the IOClasses allow to save a configuration. This means if you use a different computer, you can create and load different configurations of the `C++` header files.
 
+## `FileExplorer` Class
+The `FileExplorer` class simply uses `Tkinter`'s filedialog. You can either ask the `FileExplorer` to find files or find a specific folder. In both cases the initial search directory can be selected.
+```
+>>> import ReadROOT as r
+>>> file_explorer = r.fileexp()
+>>> #For files:
+>>> file_explorer.FindFiles()
+>>> #For folders:
+>>> file_explorer.FindFolder()
+```
