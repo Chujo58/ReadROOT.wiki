@@ -14,7 +14,8 @@ Another thing that the GUI can do is scale according to your computer's scale fa
 
 ### Other parameters that can be passed to the GUI and how to pass them
 * full_screen (bool): Forces the GUI to show in full screen
-* show (bool): Shows the GUI (by default on True)
+* show (bool): Shows the GUI (by default on `True`)
+* compress (bool): This will turn on (if `True`) the `bz2` compression of the `.csv` files made by the GUI. By default this setting is on.
 ```
 >>> r.guiv2(full_screen = True, show = True, ratio=2)
 ```
